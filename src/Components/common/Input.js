@@ -2,15 +2,21 @@ import styled from "styled-components";
 
 const StyledInput = styled.input`
   width: 100%;
-  box-sizing: border-box; /* padding/border를 width 안에 포함 → 넘침 방지 */
+  box-sizing: border-box;
   padding: 1em;
   font-size: 15px;
-  border: 1px solid #999;
+  border: 1px solid var(--border-strong);
   border-radius: 18px;
   outline: none;
+  background: var(--surface);
+  color: var(--text);
+
+  &::placeholder {
+    color: var(--text-3);
+  }
 
   &:focus {
-    border-color: black;
+    border-color: var(--primary);
   }
 `;
 

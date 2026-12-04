@@ -1,13 +1,86 @@
+/* ==============================
+   TicketPass 공통 테마 색상
+   ============================== */
+
+/* 라이트 모드 */
+:root {
+  --bg: #f7f7fa;
+  --surface: #ffffff;
+  --surface-2: #f1eff5;
+
+  --border: #e5e1eb;
+  --border-soft: #eeeaf2;
+  --border-strong: #d4cddd;
+
+  --text: #292333;
+  --text-2: #716a7c;
+  --text-3: #a29baa;
+
+  /* TicketPass 브랜드 컬러 */
+  --primary: #c327eb;
+  --primary-hover: #a91dcc;
+  --primary-soft: #f8e9fc;
+
+  --accent: #7650d9;
+  --link: #a323c7;
+  --danger: #dc3545;
+  --success: #2e9e4f;
+
+  --shadow: rgba(40, 25, 55, 0.08);
+
+  color-scheme: light;
+}
+
+/* 다크 모드 */
+[data-theme="dark"] {
+  --bg: #17151d;
+  --surface: #252931;
+  --surface-2: #35303f;
+
+  --border: #3c3547;
+  --border-soft: #332e3b;
+  --border-strong: #51485e;
+
+  --text: #f3eff8;
+  --text-2: #c0b7cc;
+  --text-3: #92899e;
+
+  --primary: #d45af0;
+  --primary-hover: #e17af5;
+  --primary-soft: #402448;
+
+  --accent: #a78bfa;
+  --link: #d58af0;
+  --danger: #ff737d;
+  --success: #65d69a;
+
+  --shadow: rgba(0, 0, 0, 0.3);
+
+  color-scheme: dark;
+}
+
+/* ==============================
+   공통 기본 스타일
+   ============================== */
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }

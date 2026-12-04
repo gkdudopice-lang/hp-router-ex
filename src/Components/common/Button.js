@@ -1,36 +1,35 @@
 import React from "react";
 import styled, { css } from "styled-components";
 
-// 1. 실제 스타일이 들어가는 버튼 (button 태그를 스타일링)
 const StyledBtn = styled.button`
   width: 100%;
   height: 50px;
-  color: white;
-  background-color: #999;
+  color: var(--text);
+  background-color: var(--surface-2);
   font-size: 15px;
   font-weight: 700;
-  border: none;
+  border: 1px solid var(--border);
   border-radius: 18px;
   cursor: not-allowed;
 
-  /* $enabled가 true일 때 보라색으로 활성화 */
   ${({ $enabled }) =>
     $enabled &&
     css`
-      background-color: #c327eb;
+      color: white;
+      background-color: var(--primary);
+      border-color: var(--primary);
       cursor: pointer;
 
       &:hover {
-        background-color: #a81cd0;
+        background-color: var(--primary-hover);
       }
 
       &:active {
-        background-color: #c327eb;
+        background-color: var(--primary);
       }
     `}
 `;
 
-// 2. 외부에서 불러와서 사용할 Button 컴포넌트
 const Button = ({ enabled, onClick, children, type = "button" }) => {
   return (
     <StyledBtn

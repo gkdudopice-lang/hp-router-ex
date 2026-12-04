@@ -28,6 +28,7 @@ import { PaymentCheckoutPage } from "./pages/PaymentCheckout";
 import { WidgetCheckoutPage } from "./pages/widget/WidgetCheckout";
 import { WidgetSuccessPage } from "./pages/widget/WidgetSuccess";
 import { FailPage } from "./pages/Fail";
+import FloatingAIButton from "./pages/FloatingAIButton";
 
 function App() {
   return (
@@ -73,6 +74,7 @@ function App() {
           <Route path="/payment/fail" element={<FailPage />} />
         </Route>
       </Routes>
+      <FloatingAIButton />
     </Router>
   );
 }

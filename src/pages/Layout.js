@@ -7,12 +7,13 @@ import logoImg from "../img/사이트 로고.png";
 import AxiosInstance from "../api/AxiosInstance"; // 토큰 자동 처리 Axios 인스턴스
 import { clearAuth } from "../api/AxiosInstance"; // 토큰 삭제 및 자동 재발급 예약 해제
 import AxiosApi from "../api/AxiosApi"; // 일반 Axios 인스턴스 (토큰 자동 처리 X)
+import { useTheme } from "../context/ThemeContext";
 
 const Container = styled.div`
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: #f8f9fa;
+  background: var(--bg);
   min-width: 750px; /* 모바일 화면 최소 너비 설정 */
 `;
 
@@ -21,14 +22,14 @@ const Header = styled.header`
   justify-content: space-between;
   align-items: center;
   padding: 15px 40px;
-  background-color: #ffffff;
-  border-bottom: 1px solid #e0e0e0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
 `;
 
 const Logo = styled.div`
   font-size: 22px;
   font-weight: bold;
-  color: #333;
+  color: var(--text);
   cursor: pointer;
 
   img {
@@ -74,7 +75,7 @@ const MenuNav = styled.nav`
     text-decoration: none;
     font-size: 14px;
     font-weight: 600;
-    color: #555;
+    color: var(--text-2);
 
     &:hover {
       color: #000;
@@ -115,15 +116,30 @@ const Main = styled.main`
   flex: 1;
   display: flex;
   flex-direction: column;
+  background: var(--surface);
 `;
 
 const Footer = styled.footer`
-  background-color: #ffffff;
-  border-top: 1px solid #e0e0e0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
   padding: 20px 40px;
   text-align: center;
   font-size: 13px;
-  color: #666;
+  color: var(--text-2);
+`;
+const ThemeButton = styled.button`
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 17px;
+
+  &:hover {
+    background-color: var(--surface-2);
+  }
 `;
 
 export default function Layout() {
@@ -133,6 +149,7 @@ export default function Layout() {
   // 1. 로그인 상태 및 사용자 아이디 상태 관리
   const [isLogIn, setIsLogIn] = useState(false);
   const [userId, setUserId] = useState("");
+  const { theme, toggleTheme } = useTheme();
 
   // 2. 컴포넌트 마운트 시 로컬스토리지 확인
   useEffect(() => {
@@ -249,6 +266,15 @@ export default function Layout() {
           <Link to="/mypage" className="mypage-link">
             MY PAGE
           </Link>
+          <ThemeButton
+            type="button"
+            onClick={toggleTheme}
+            title={
+              theme === "light" ? "다크 모드로 전환" : "라이트 모드로 전환"
+            }
+          >
+            {theme === "light" ? "🌙" : "☀️"}
+          </ThemeButton>
         </MenuNav>
       </Header>
 

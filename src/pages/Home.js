@@ -24,18 +24,18 @@ const ProductSection = styled.div`
 
 const ViewAllLink = styled(Link)`
   position: absolute;
-  top: -45px; /* 상품 카드들보다 위쪽 여백에 맞게 조절 */
-  right: 0px; /* 오른쪽 끝에 딱 맞춤 */
+  top: -45px;
+  right: 0px;
   font-size: 14px;
   font-weight: 600;
-  color: #475569; /* 진한 회색 */
+  color: var(--text-2);
   text-decoration: none;
   display: flex;
   align-items: center;
   gap: 4px;
 
   &:hover {
-    color: #1e293b; /* 마우스 올렸을 때 조금 더 진한 색 */
+    color: var(--text);
     text-decoration: underline;
   }
 `;
@@ -51,11 +51,11 @@ const TopSection = styled.div`
 `;
 
 const ProductCard = styled.div`
-  background: #ffffff;
+  background: var(--surface);
   padding: 20px;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  height: 180px; /* 이미지 공간을 고려해 높이 살짝 조정 */
+  box-shadow: 0 2px 8px var(--shadow);
+  height: 180px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -69,7 +69,7 @@ const ProductCard = styled.div`
   h3 {
     margin: 0;
     font-size: 15px;
-    color: #333;
+    color: var(--text);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -78,7 +78,7 @@ const ProductCard = styled.div`
   p {
     margin: 0;
     font-size: 12px;
-    color: #777;
+    color: var(--text-2);
   }
 `;
 
@@ -89,10 +89,10 @@ const BottomSection = styled.div`
 `;
 
 const FilterBox = styled.div`
-  background: #ffffff;
+  background: var(--surface);
   padding: 20px;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 8px var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -100,21 +100,23 @@ const FilterBox = styled.div`
   h4 {
     margin: 0 0 5px 0;
     font-size: 15px;
-    color: #333;
+    color: var(--text);
   }
 `;
 
 const KeywordButton = styled.button`
   padding: 10px;
-  border: 1px solid #ddd;
-  background-color: ${({ $active }) => ($active ? "#333" : "#fff")};
-  color: ${({ $active }) => ($active ? "#fff" : "#333")};
+  border: 1px solid var(--border-strong);
+  background-color: ${({ $active }) =>
+    $active ? "var(--primary)" : "var(--surface)"};
+  color: ${({ $active }) => ($active ? "#fff" : "var(--text)")};
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
 
   &:hover {
-    background-color: #eee;
+    background-color: ${({ $active }) =>
+      $active ? "var(--primary-hover)" : "var(--surface-2)"};
   }
 `;
 
@@ -181,7 +183,7 @@ const Home = () => {
                 <div
                   style={{
                     height: "70px",
-                    background: "#f0f0f0",
+                    background: "var(--surface-2)",
                     borderRadius: "6px",
                     overflow: "hidden",
                   }}
@@ -203,7 +205,7 @@ const Home = () => {
                         alignItems: "center",
                         justifyContent: "center",
                         height: "100%",
-                        color: "#888",
+                        color: "var(--text-3)",
                         fontSize: "11px",
                       }}
                     >
@@ -216,7 +218,7 @@ const Home = () => {
                 <span
                   style={{
                     fontSize: "12px",
-                    color: "#c327eb",
+                    color: "var(--primary)",
                     fontWeight: "bold",
                   }}
                 >
