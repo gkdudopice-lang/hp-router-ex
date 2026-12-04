@@ -11,7 +11,7 @@ const Container = styled.div`
   margin: 0 auto;
   padding: 30px 20px 80px;
   box-sizing: border-box;
-  background-color: #f8f9fa;
+  background-color: var(--bg);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -21,15 +21,15 @@ const Container = styled.div`
 const PosterBox = styled.div`
   width: 100%;
   height: 400px;
-  background-color: #e2e8f0;
+  background-color: var(--surface-2);
   border-radius: 16px;
   display: flex;
   justify-content: center;
   align-items: center;
-  color: #64748b;
+  color: var(--text-2);
   font-size: 18px;
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 12px var(--shadow);
 
   img {
     width: 100%;
@@ -38,15 +38,15 @@ const PosterBox = styled.div`
   }
 `;
 
-/* 2. 상단 스크롤 탭 메뉴 (sticky로 고정) */
+/* 2. 상단 스크롤 탭 메뉴 */
 const TabNav = styled.div`
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  background: #ffffff;
+  background: var(--surface);
   padding: 12px 16px;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px var(--shadow);
   position: sticky;
   top: 10px;
   z-index: 10;
@@ -62,24 +62,24 @@ const TabButton = styled.button`
   background: none;
   font-size: 14px;
   font-weight: 600;
-  color: #64748b;
+  color: var(--text-2);
   cursor: pointer;
   white-space: nowrap;
   border-radius: 6px;
   transition: all 0.2s;
 
   &:hover {
-    background-color: #f1f5f9;
-    color: #c327eb;
+    background-color: var(--surface-2);
+    color: var(--primary);
   }
 `;
 
 /* 3. 상세 콘텐츠 섹션 박스들 */
 const SectionBox = styled.div`
-  background: #ffffff;
+  background: var(--surface);
   padding: 30px;
   border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px var(--shadow);
   min-height: 250px;
   display: flex;
   flex-direction: column;
@@ -88,18 +88,20 @@ const SectionBox = styled.div`
   h2 {
     font-size: 18px;
     font-weight: 700;
-    color: #1e293b;
-    border-bottom: 2px solid #f1f5f9;
+    color: var(--text);
+    border-bottom: 2px solid var(--border-soft);
     padding-bottom: 10px;
     margin-bottom: 6px;
   }
+
   h4 {
     font-size: 14px;
+    color: var(--text);
   }
 
   p {
     font-size: 14px;
-    color: #475569;
+    color: var(--text-2);
     line-height: 1.6;
   }
 `;

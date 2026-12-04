@@ -13,7 +13,7 @@ const Container = styled.div`
   margin: 0 auto;
   padding: 30px 20px 100px;
   box-sizing: border-box;
-  background-color: #f8f9fa;
+  background-color: var(--bg);
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -28,16 +28,21 @@ const SessionSection = styled.div`
 const SectionTitle = styled.h2`
   font-size: 16px;
   font-weight: 700;
-  color: #334155;
+  color: var(--text);
   margin: 0;
 `;
 
 const SessionCard = styled.div`
-  background: ${({ $isPassed }) => ($isPassed ? "#f1f5f9" : "#ffffff")};
+  background: ${({ $isPassed }) =>
+    $isPassed ? "var(--surface-2)" : "var(--surface)"};
 
   border: 2px solid
     ${({ $isSelected, $isPassed }) =>
-      $isSelected ? "#c327eb" : $isPassed ? "#cbd5e1" : "#e2e8f0"};
+      $isSelected
+        ? "var(--primary)"
+        : $isPassed
+          ? "var(--border-strong)"
+          : "var(--border)"};
 
   border-radius: 16px;
   padding: 20px;
@@ -49,12 +54,11 @@ const SessionCard = styled.div`
   transition: all 0.2s ease-in-out;
 
   box-shadow: ${({ $isSelected }) =>
-    $isSelected
-      ? "0 4px 12px rgba(195, 39, 235, 0.15)"
-      : "0 2px 8px rgba(0, 0, 0, 0.04)"};
+    $isSelected ? "0 4px 12px var(--shadow)" : "0 2px 8px var(--shadow)"};
 
   &:hover {
-    border-color: ${({ $isPassed }) => ($isPassed ? "#cbd5e1" : "#c327eb")};
+    border-color: ${({ $isPassed }) =>
+      $isPassed ? "var(--border-strong)" : "var(--primary)"};
   }
 `;
 
@@ -63,7 +67,11 @@ const TimeText = styled.div`
   font-weight: 800;
 
   color: ${({ $isSelected, $isPassed }) =>
-    $isPassed ? "#94a3b8" : $isSelected ? "#c327eb" : "#1e293b"};
+    $isPassed
+      ? "var(--text-3)"
+      : $isSelected
+        ? "var(--primary)"
+        : "var(--text)"};
 
   margin-bottom: 10px;
 `;
@@ -72,17 +80,17 @@ const SeatInfoList = styled.div`
   display: flex;
   gap: 12px;
   font-size: 14px;
-  color: #475569;
+  color: var(--text-2);
   margin-bottom: 8px;
 
   span strong {
-    color: #0f172a;
+    color: var(--text);
   }
 `;
 
 const CastText = styled.div`
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--text-3);
 `;
 
 /* ───────── 메인 컴포넌트 ───────── */

@@ -117,7 +117,7 @@ const Main = styled.main`
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: var(--surface);
+  background: var(--bg);
 `;
 
 const Footer = styled.footer`

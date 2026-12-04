@@ -11,7 +11,7 @@ const SuccessPageContainer = styled.div`
   padding: 40px 20px;
   box-sizing: border-box;
 
-  background-color: #f5f7fa;
+  background-color: var(--bg);
 `;
 
 const ResultCard = styled.div`
@@ -21,10 +21,10 @@ const ResultCard = styled.div`
   padding: 45px 40px;
   box-sizing: border-box;
 
-  background-color: #ffffff;
+  background-color: var(--surface);
   border-radius: 20px;
 
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 30px var(--shadow);
 
   @media (max-width: 600px) {
     padding: 35px 20px;
@@ -45,7 +45,7 @@ const ResultIcon = styled.div`
 
   background-color: ${(props) => (props.$failed ? "#fff1f0" : "#e8f8ef")};
 
-  color: ${(props) => (props.$failed ? "#d93025" : "#16a05d")};
+  color: ${(props) => (props.$failed ? "var(--danger)" : "var(--success)")};
 
   font-size: 38px;
   font-weight: bold;
@@ -58,7 +58,7 @@ const ResultTitle = styled.h2`
   font-size: 27px;
   font-weight: 700;
 
-  color: #222222;
+  color: var(--text);
 `;
 
 const ResultDescription = styled.p`
@@ -68,14 +68,14 @@ const ResultDescription = styled.p`
   font-size: 15px;
   line-height: 1.6;
 
-  color: #777777;
+  color: var(--text-2);
 `;
 
 const PaymentInfoBox = styled.div`
   padding: 25px;
   margin-bottom: 25px;
 
-  background-color: #f8f9fb;
+  background-color: var(--surface-2);
   border-radius: 12px;
 `;
 
@@ -94,12 +94,12 @@ const InfoRow = styled.div`
   span {
     flex-shrink: 0;
     font-size: 14px;
-    color: #777777;
+    color: var(--text-2);
   }
 
   b {
     font-size: 15px;
-    color: #333333;
+    color: var(--text);
     text-align: right;
     word-break: break-all;
   }
@@ -107,7 +107,7 @@ const InfoRow = styled.div`
 
 const AmountText = styled.b`
   font-size: 23px !important;
-  color: #c327eb !important;
+  color: var(--primary) !important;
 `;
 
 const ResponseBox = styled.div`
@@ -116,18 +116,18 @@ const ResponseBox = styled.div`
   h3 {
     margin: 0 0 12px;
     font-size: 16px;
-    color: #333333;
+    color: var(--text);
   }
 
   pre {
     padding: 18px;
 
-    background-color: #f8f9fb;
+    background-color: var(--surface-2);
     border-radius: 10px;
 
     font-size: 15px;
     line-height: 1.6;
-    color: #555555;
+    color: var(--text-2);
 
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -145,7 +145,7 @@ const HomeButton = styled(Link)`
 
   border-radius: 10px;
 
-  background-color: #c327eb;
+  background-color: var(--primary);
   color: #ffffff;
 
   text-align: center;
@@ -157,7 +157,7 @@ const HomeButton = styled(Link)`
   transition: background-color 0.2s ease;
 
   &:hover {
-    background-color: #a81cd0;
+    background-color: var(--primary-hover);
   }
 `;
 

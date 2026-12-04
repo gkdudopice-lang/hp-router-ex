@@ -7,9 +7,9 @@ const BarWrapper = styled.div`
   bottom: 0;
   left: 0;
   width: 100%;
-  background: #ffffff;
+  background: var(--surface);
   padding: 16px 20px;
-  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 -4px 12px var(--shadow);
   display: flex;
   justify-content: center;
   box-sizing: border-box;

@@ -11,29 +11,23 @@ const clientKey = process.env.REACT_APP_TOSS_CLIENT_KEY;
 const CheckoutContainer = styled.div`
   width: 100%;
   min-height: 100vh;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
   padding: 50px 20px;
   box-sizing: border-box;
-
-  background-color: #f5f7fa;
+  background-color: var(--bg);
 `;
 
 // 결제 카드
 const CheckoutBox = styled.div`
   width: 900px;
   max-width: 100%;
-
   padding: 60px 70px;
   box-sizing: border-box;
-
-  background-color: #ffffff;
+  background-color: var(--surface);
   border-radius: 20px;
-
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 5px 25px var(--shadow);
 
   @media (max-width: 600px) {
     padding: 35px 20px;
@@ -43,11 +37,9 @@ const CheckoutBox = styled.div`
 // 제목
 const CheckoutTitle = styled.h2`
   margin: 0 0 35px;
-
   font-size: 28px;
   font-weight: bold;
-  color: #333333;
-
+  color: var(--text);
   text-align: center;
 `;
 
@@ -56,10 +48,8 @@ const OrderInfoBox = styled.div`
   width: 100%;
   padding: 25px 30px;
   margin-bottom: 30px;
-
   box-sizing: border-box;
-
-  background-color: #f8f9fa;
+  background-color: var(--surface-2);
   border-radius: 12px;
 `;
 
@@ -68,7 +58,6 @@ const OrderInfoItem = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-
   gap: 20px;
   margin-bottom: 15px;
 
@@ -79,12 +68,12 @@ const OrderInfoItem = styled.div`
   span {
     flex-shrink: 0;
     font-size: 15px;
-    color: #666666;
+    color: var(--text-2);
   }
 
   b {
     font-size: 16px;
-    color: #333333;
+    color: var(--text);
     text-align: right;
     word-break: break-word;
   }
@@ -93,7 +82,7 @@ const OrderInfoItem = styled.div`
 // 결제 금액
 const OrderAmount = styled.b`
   font-size: 22px !important;
-  color: #c327eb !important;
+  color: var(--primary) !important;
 `;
 
 // 토스 결제 UI 바깥쪽
@@ -112,15 +101,12 @@ const AgreementWrapper = styled.div`
 const ErrorMessage = styled.p`
   margin: 0 0 20px;
   padding: 15px 20px;
-
   background-color: #fff1f0;
   border: 1px solid #ffc9c5;
   border-radius: 10px;
-
   color: #d93025;
   font-size: 14px;
   line-height: 1.5;
-
   word-break: break-word;
 `;
 
@@ -129,26 +115,22 @@ const PaymentButton = styled.button`
   width: 100%;
   margin-top: 35px;
   padding: 18px;
-
   border: none;
   border-radius: 10px;
-
-  background-color: #c327eb;
+  background-color: var(--primary);
   color: #ffffff;
-
   font-size: 18px;
   font-weight: bold;
-
   cursor: pointer;
-
   transition: background-color 0.2s ease;
 
   &:hover:not(:disabled) {
-    background-color: #a81cd0;
+    background-color: var(--primary-hover);
   }
 
   &:disabled {
-    background-color: #b8c9e0;
+    background-color: var(--border-strong);
+    color: var(--text-3);
     cursor: not-allowed;
     opacity: 0.7;
   }

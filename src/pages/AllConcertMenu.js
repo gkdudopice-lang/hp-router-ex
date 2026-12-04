@@ -28,7 +28,7 @@ const HeaderBox = styled.div`
 const PageTitle = styled.h2`
   font-size: 22px;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--text);
   margin: 0;
 `;
 
@@ -55,34 +55,34 @@ const GridContainer = styled.div`
 
 const ProductCard = styled.div`
   position: relative;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   height: 240px;
   padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px var(--shadow);
   cursor: pointer;
   user-select: none;
   transition: all 0.2s ease-in-out;
 
   &:hover {
     transform: translateY(-4px);
-    border-color: #c327eb;
-    box-shadow: 0 6px 16px rgba(195, 39, 235, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px var(--shadow);
   }
 
   .thumb {
     width: 100%;
     height: 120px;
-    background-color: #f1f5f9;
+    background-color: var(--surface-2);
     border-radius: 10px;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #64748b;
+    color: var(--text-2);
     font-size: 14px;
     font-weight: 600;
   }
@@ -91,14 +91,14 @@ const ProductCard = styled.div`
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding-right: 70px; /* 하트 버튼과 겹치지 않도록 오른쪽 여백 추가 */
-    position: relative; /* 하트 버튼을 절대 위치로 배치하기 위해 부모 요소에 position 설정 */
+    padding-right: 70px;
+    position: relative;
   }
 
   .title {
     font-size: 14px;
     font-weight: 700;
-    color: #1e293b;
+    color: var(--text);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -107,7 +107,7 @@ const ProductCard = styled.div`
   .price {
     font-size: 13px;
     font-weight: 600;
-    color: #c327eb;
+    color: var(--primary);
   }
 `;
 
@@ -116,9 +116,11 @@ const HeartButton = styled.button`
   position: absolute;
   bottom: 16px;
   right: 16px;
-  background-color: ${(props) => (props.$isLiked ? "#f3e8ff" : "#ffffff")};
-  color: ${(props) => (props.$isLiked ? "#c327eb" : "#94a3b8")};
-  border: 1px solid ${(props) => (props.$isLiked ? "#c327eb" : "#cbd5e1")};
+  background-color: ${(props) =>
+    props.$isLiked ? "var(--primary-soft)" : "var(--surface)"};
+  color: ${(props) => (props.$isLiked ? "var(--primary)" : "var(--text-3)")};
+  border: 1px solid
+    ${(props) => (props.$isLiked ? "var(--primary)" : "var(--border-strong)")};
   padding: 6px 12px;
   border-radius: 20px;
   font-size: 12px;
@@ -127,12 +129,12 @@ const HeartButton = styled.button`
   align-items: center;
   gap: 4px;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 6px var(--shadow);
   transition: all 0.1s ease-in-out;
 
   &:hover {
-    border-color: #c327eb;
-    color: #c327eb;
+    border-color: var(--primary);
+    color: var(--primary);
   }
 
   &:active {
@@ -143,7 +145,7 @@ const HeartButton = styled.button`
 const NoResult = styled.div`
   text-align: center;
   padding: 50px 0;
-  color: #64748b;
+  color: var(--text-2);
   font-size: 15px;
   grid-column: 1 / -1;
 `;

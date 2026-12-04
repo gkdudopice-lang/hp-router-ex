@@ -13,6 +13,7 @@ const NAME_REGEX = /^[가-힣a-zA-Z]{2,10}$/;
 const PHONE_REGEX = /^01([0|1|6|7|8|9])-?([0-9]{3,4})-?([0-9]{4})$/;
 
 /* ───────── 스타일 ───────── */
+/* ───────── 스타일 ───────── */
 const Container = styled.div`
   min-height: 100vh;
   display: flex;
@@ -20,16 +21,16 @@ const Container = styled.div`
   align-items: center;
   padding: 30px 30px;
   box-sizing: border-box;
-  background-color: #f8f9fa;
+  background-color: var(--bg);
 `;
 
 const Form = styled.form`
   width: 100%;
   max-width: 380px;
-  background: #ffffff;
+  background: var(--surface);
   padding: 40px 30px;
   border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 12px var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -40,7 +41,7 @@ const Title = styled.h1`
   text-align: center;
   font-size: 26px;
   font-weight: 700;
-  color: #333;
+  color: var(--text);
 `;
 
 const Field = styled.div`
@@ -53,14 +54,16 @@ const Message = styled.p`
   min-height: 18px;
   text-align: right;
   font-size: 12px;
-  color: ${({ $valid }) => ($valid ? "#2e9e4f" : "#e5484d")};
+  color: ${({ $valid }) => ($valid ? "var(--success)" : "var(--danger)")};
 `;
 
-/* 버튼 색상을 보라색(#c327eb)으로 커스텀하기 위한 래퍼 혹은 컴포넌트 내부 수정 */
 const StyledButton = styled(Button)`
-  background-color: ${({ enabled }) => (enabled ? "#c327eb" : "#ccc")};
+  background-color: ${({ enabled }) =>
+    enabled ? "var(--primary)" : "var(--surface-2)"};
+
   &:hover {
-    background-color: ${({ enabled }) => (enabled ? "#a81cd0" : "#ccc")};
+    background-color: ${({ enabled }) =>
+      enabled ? "var(--primary-hover)" : "var(--surface-2)"};
   }
 `;
 
@@ -68,11 +71,11 @@ const BottomText = styled.p`
   margin-top: 10px;
   text-align: center;
   font-size: 14px;
-  color: #666;
+  color: var(--text-2);
 
   a {
     margin-left: 6px;
-    color: #c327eb;
+    color: var(--link);
     font-weight: 700;
     text-decoration: none;
 
@@ -81,7 +84,6 @@ const BottomText = styled.p`
     }
   }
 `;
-
 const Signup = () => {
   const [inputId, setInputId] = useState("");
   const [inputPwd, setInputPwd] = useState("");

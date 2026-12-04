@@ -16,17 +16,16 @@ const Container = styled.div`
   align-items: center;
   padding: 0 30px;
   box-sizing: border-box;
-  background-color: #f8f9fa; /* 홈 화면과 통일감 있는 배경색 */
+  background-color: var(--bg);
 `;
 
-// 실제 로그인 영역: 최대 너비 제한 + 요소 간 간격
 const Form = styled.form`
   width: 100%;
   max-width: 380px;
-  background: #ffffff;
+  background: var(--surface);
   padding: 40px 30px;
   border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 12px var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -37,7 +36,7 @@ const Title = styled.h1`
   text-align: center;
   font-size: 26px;
   font-weight: 700;
-  color: #333;
+  color: var(--text);
 `;
 
 const SideTitle = styled.h1`
@@ -45,18 +44,18 @@ const SideTitle = styled.h1`
   text-align: center;
   font-size: 17px;
   font-weight: 700;
-  color: #333;
+  color: var(--text);
 `;
 
 const SignupText = styled.p`
   margin-top: 10px;
   text-align: center;
   font-size: 14px;
-  color: #666;
+  color: var(--text-2);
 
   a {
     margin-left: 6px;
-    color: #c327eb; /* 시안 느낌에 맞춘 깔끔한 강조 색상 (원하시면 orange로 변경 가능) */
+    color: var(--link);
     font-weight: 700;
     text-decoration: none;
 
@@ -65,6 +64,7 @@ const SignupText = styled.p`
     }
   }
 `;
+
 const SocialButtonGroup = styled.div`
   display: flex;
   gap: 12px;
@@ -78,7 +78,9 @@ const SocialButtonGroup = styled.div`
     object-fit: contain;
     cursor: pointer;
   }
-`; // 카카오 인가 코드 요청 주소 (client_id = REST API 키, 공개돼도 되는 값)
+`;
+
+// 카카오 인가 코드 요청 주소 (client_id = REST API 키, 공개돼도 되는 값)
 const KAKAO_AUTH_URL =
   "https://kauth.kakao.com/oauth/authorize?response_type=code" +
   `&client_id=${process.env.REACT_APP_KAKAO_CLIENT_ID}` +

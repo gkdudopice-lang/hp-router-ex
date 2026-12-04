@@ -16,7 +16,7 @@ const Container = styled.div`
 const PageTitle = styled.h2`
   font-size: 22px;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--text);
   margin: 0 0 10px 0;
 `;
 
@@ -33,44 +33,44 @@ const GridContainer = styled.div`
 const EmptyBox = styled.div`
   text-align: center;
   padding: 60px 20px;
-  color: #64748b;
+  color: var(--text-2);
   font-size: 15px;
-  background: #f8fafc;
+  background: var(--surface);
   border-radius: 16px;
-  border: 1px dashed #cbd5e1;
+  border: 1px dashed var(--border);
   grid-column: 1 / -1;
 `;
 
 const ProductCard = styled.div`
   position: relative;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   height: 240px;
   padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px var(--shadow);
   cursor: pointer;
   user-select: none;
   transition: all 0.2s ease-in-out;
 
   &:hover {
     transform: translateY(-4px);
-    border-color: #c327eb;
-    box-shadow: 0 6px 16px rgba(195, 39, 235, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px var(--shadow);
   }
 
   .thumb {
     width: 100%;
     height: 120px;
-    background-color: #f1f5f9;
+    background-color: var(--surface-2);
     border-radius: 10px;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #64748b;
+    color: var(--text-2);
     font-size: 14px;
     font-weight: 600;
   }
@@ -86,7 +86,7 @@ const ProductCard = styled.div`
   .title {
     font-size: 14px;
     font-weight: 700;
-    color: #1e293b;
+    color: var(--text);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -95,7 +95,7 @@ const ProductCard = styled.div`
   .price {
     font-size: 13px;
     font-weight: 600;
-    color: #c327eb;
+    color: var(--primary);
   }
 `;
 
@@ -103,9 +103,9 @@ const HeartButton = styled.button`
   position: absolute;
   bottom: 16px;
   right: 16px;
-  background-color: #f3e8ff;
-  color: #c327eb;
-  border: 1px solid #c327eb;
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary);
   padding: 6px 12px;
   border-radius: 20px;
   font-size: 12px;
@@ -114,7 +114,7 @@ const HeartButton = styled.button`
   align-items: center;
   gap: 4px;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(195, 39, 235, 0.2);
+  box-shadow: 0 2px 6px var(--shadow);
   transition: transform 0.1s;
 
   &:active {

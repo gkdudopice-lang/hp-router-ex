@@ -42,10 +42,10 @@ const PageContainer = styled.div`
   max-width: 680px;
   margin: 64px auto;
   padding: 40px 36px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background-color: #ffffff;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  background-color: var(--surface);
+  box-shadow: 0 6px 20px var(--shadow);
   user-select: none;
   -webkit-user-select: none;
 `;
@@ -54,13 +54,13 @@ const Title = styled.h2`
   margin: 0 0 10px;
   font-size: 28px;
   font-weight: 700;
-  color: #111827;
+  color: var(--text);
 `;
 
 const SubTitle = styled.p`
   margin: 0 0 28px;
   font-size: 16px;
-  color: #6b7280;
+  color: var(--text-2);
   line-height: 1.6;
 `;
 
@@ -81,13 +81,13 @@ const CheckLabel = styled.label`
   gap: 12px;
   font-size: 17px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--text);
   cursor: pointer;
 
   input[type="checkbox"] {
     width: 20px;
     height: 20px;
-    accent-color: ${PRIMARY_COLOR};
+    accent-color: var(--primary);
     cursor: pointer;
   }
 `;
@@ -97,13 +97,13 @@ const ToggleButton = styled.button`
   background: none;
   padding: 6px 8px;
   font-size: 15px;
-  color: #6b7280;
+  color: var(--text-2);
   text-decoration: underline;
   cursor: pointer;
   flex-shrink: 0;
 
   &:hover {
-    color: #111827;
+    color: var(--text);
   }
 `;
 
@@ -113,11 +113,11 @@ const TermContentBox = styled.div`
   max-height: 210px;
   overflow-y: auto;
   border-radius: 10px;
-  border: 1px solid #e5e7eb;
-  background-color: #f9fafb;
+  border: 1px solid var(--border);
+  background-color: var(--surface-2);
   font-size: 15px;
   line-height: 1.7;
-  color: #374151;
+  color: var(--text-2);
   white-space: pre-line;
   user-select: text;
   -webkit-user-select: text;
@@ -126,7 +126,7 @@ const TermContentBox = styled.div`
 const Divider = styled.hr`
   margin: 24px 0;
   border: none;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--border);
 `;
 
 const AllCheckBox = styled.label`
@@ -135,17 +135,17 @@ const AllCheckBox = styled.label`
   gap: 12px;
   padding: 18px 20px;
   border-radius: 10px;
-  background-color: #f9fafb;
-  border: 1px solid #e5e7eb;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
   font-size: 18px;
   font-weight: 600;
-  color: #111827;
+  color: var(--text);
   cursor: pointer;
 
   input[type="checkbox"] {
     width: 22px;
     height: 22px;
-    accent-color: ${PRIMARY_COLOR};
+    accent-color: var(--primary);
     cursor: pointer;
   }
 `;
@@ -160,15 +160,15 @@ const CancelButton = styled.button`
   flex: 1;
   height: 54px;
   border-radius: 10px;
-  border: 1px solid #d1d5db;
-  background-color: #ffffff;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
   font-size: 17px;
   font-weight: 600;
-  color: #374151;
+  color: var(--text-2);
   cursor: pointer;
 
   &:hover {
-    background-color: #f3f4f6;
+    background-color: var(--surface-2);
   }
 `;
 
@@ -177,16 +177,17 @@ const SubmitButton = styled.button`
   height: 54px;
   border-radius: 10px;
   border: none;
-  background-color: ${({ disabled }) => (disabled ? "#d1d5db" : PRIMARY_COLOR)};
+  background-color: ${({ disabled }) =>
+    disabled ? "var(--border-strong)" : "var(--primary)"};
   font-size: 17px;
   font-weight: 600;
-  color: #ffffff;
+  color: ${({ disabled }) => (disabled ? "var(--text-2)" : "#ffffff")};
   cursor: ${({ disabled }) => (disabled ? "not-allowed" : "pointer")};
   transition: background-color 0.15s ease;
 
   &:hover {
     background-color: ${({ disabled }) =>
-      disabled ? "#d1d5db" : PRIMARY_HOVER};
+      disabled ? "var(--border-strong)" : "var(--primary-hover)"};
   }
 `;
 
