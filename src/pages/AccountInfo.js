@@ -126,7 +126,7 @@ const HeaderRow = styled.div`
 const Title = styled.h2`
   font-size: 20px;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--text);
   margin: 0;
   position: absolute;
   left: 50%;
@@ -141,10 +141,10 @@ const LoadingText = styled.div`
 `;
 
 const Box = styled.div`
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px var(--shadow);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -155,7 +155,7 @@ const Row = styled.div`
   justify-content: space-between;
   align-items: center;
   padding: 20px 24px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--border);
   /* 💡 DOM으로 전달되지 않도록 $clickable 사용 */
   cursor: ${(props) => (props.$clickable ? "pointer" : "default")};
   transition: all 0.2s ease;
@@ -163,23 +163,17 @@ const Row = styled.div`
   &:last-child {
     border-bottom: none;
   }
-
-  &:hover {
-    background-color: ${(props) =>
-      props.$clickable ? "#f8f9fa" : "transparent"};
-    border-color: ${(props) => (props.$clickable ? "#c327eb" : "#f1f5f9")};
-  }
 `;
 
 const Label = styled.span`
   font-size: 15px;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--text);
 `;
 
 const Value = styled.span`
   font-size: 15px;
-  color: #64748b;
+  color: var(--text);
 `;
 
 const ValueGroup = styled.div`
@@ -187,27 +181,23 @@ const ValueGroup = styled.div`
   align-items: center;
   gap: 12px;
   font-size: 15px;
-  color: #64748b;
+  color: var(--text);
 `;
 
 const ActionButton = styled.button`
-  background: none;
-  border: none;
-  color: #c327eb;
-  text-decoration: underline;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
-  padding: 0;
-
-  &:hover {
-    color: #9333ea;
-  }
+  padding: 6px 12px;
 `;
 
 const ArrowButton = styled.span`
   font-size: 18px;
-  color: #94a3b8;
+  color: var(--text);
   font-weight: bold;
 `;
 

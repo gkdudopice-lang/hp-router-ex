@@ -28,7 +28,7 @@ const HeaderRow = styled.div`
 const Title = styled.h2`
   font-size: 20px;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--text);
   margin: 0;
   position: absolute;
   left: 50%;
@@ -36,16 +36,16 @@ const Title = styled.h2`
 `;
 
 const EmptyBox = styled.div`
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 60px 20px;
   text-align: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px var(--shadow);
 
   p {
     font-size: 15px;
-    color: #64748b;
+    color: var(--text);
     margin: 0;
   }
 `;
@@ -57,19 +57,15 @@ const ReviewListWrapper = styled.div`
 `;
 
 const ReviewCard = styled.div`
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 10px;
   transition: all 0.2s;
-
-  &:hover {
-    border-color: #c327eb; /* 마우스 올리면 포인트 보라색 테두리 */
-  }
 
   .review-header {
     display: flex;
@@ -79,12 +75,12 @@ const ReviewCard = styled.div`
     .product-title {
       font-size: 15px;
       font-weight: 700;
-      color: #1e293b;
+      color: var(--text);
     }
 
     .review-date {
       font-size: 12px;
-      color: #94a3b8;
+      color: var(--muted);
     }
   }
 
@@ -94,17 +90,18 @@ const ReviewCard = styled.div`
     .rating-number {
       margin-left: 6px;
       font-weight: 600;
-      color: #64748b;
+      color: var(--text);
       font-size: 13px;
     }
   }
 
   .review-content {
     font-size: 14px;
-    color: #334155;
+    color: var(--text);
     line-height: 1.5;
     margin: 0;
-    background: #f8f9fa;
+    background: var(--surface);
+    border: 1px solid var(--border);
     padding: 12px;
     border-radius: 8px;
   }

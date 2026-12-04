@@ -63,7 +63,7 @@ const HeaderRow = styled.div`
 const Title = styled.h2`
   font-size: 20px;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--text);
   margin: 0;
   position: absolute;
   left: 50%;
@@ -71,11 +71,11 @@ const Title = styled.h2`
 `;
 
 const SectionCard = styled.div`
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -88,20 +88,20 @@ const SectionCard = styled.div`
 
 const SubTitle = styled.span`
   font-size: 14px;
-  color: #64748b;
+  color: var(--text);
   font-weight: 600;
 `;
 
 const MainContent = styled.h3`
   font-size: 22px;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--text);
   margin: 4px 0;
 `;
 
 const TimeInfo = styled.span`
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--text);
   margin-bottom: 12px;
 `;
 
@@ -128,12 +128,9 @@ const KakaoButton = styled.a`
     display: block;
   }
 
-  &:hover {
-    opacity: 0.9;
-  }
-
   &:active {
     transform: scale(0.96);
   }
 `;
+
 export default CustomerCenter;

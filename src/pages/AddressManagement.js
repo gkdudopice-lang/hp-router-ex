@@ -24,14 +24,14 @@ const HeaderRow = styled.div`
   h2 {
     font-size: 20px;
     font-weight: 700;
-    color: #1e293b;
+    color: var(--text);
     margin: 0 auto;
   }
 `;
 
 const AddressBox = styled.div`
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 40px 20px;
   min-height: 150px;
@@ -40,34 +40,32 @@ const AddressBox = styled.div`
   justify-content: center;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px var(--shadow);
   text-align: center;
 
   p {
     font-size: 15px;
-    color: #64748b;
+    color: var(--text);
     margin: 0;
   }
 `;
 
 const AddressCard = styled.div`
   width: 100%;
-  background: #ffffff;
-  border: 2px solid ${({ $isDefault }) => ($isDefault ? "#c327eb" : "#e2e8f0")};
+  background: var(--surface);
+  border: 2px solid
+    ${({ $isDefault }) => ($isDefault ? "var(--primary)" : "#555b66")};
   border-radius: 16px;
   padding: 16px 20px;
   box-sizing: border-box;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px var(--shadow);
   cursor: pointer;
   user-select: none;
   transition: all 0.2s;
-
-  &:hover {
-    border-color: #c327eb;
-  }
+  user-select: none;
 
   .info-wrap {
     display: flex;
@@ -75,8 +73,9 @@ const AddressCard = styled.div`
     gap: 4px;
 
     .tag {
-      background-color: #f3e8ff;
-      color: #c327eb;
+      background-color: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
       font-size: 11px;
       font-weight: 700;
       padding: 2px 6px;
@@ -87,22 +86,20 @@ const AddressCard = styled.div`
     .address-text {
       font-size: 14px;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--text);
     }
   }
 `;
 
 const DeleteButton = styled.button`
-  background: none;
-  border: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   font-size: 13px;
-  color: #ef4444;
+  color: var(--text);
   cursor: pointer;
   font-weight: 600;
-
-  &:hover {
-    text-decoration: underline;
-  }
+  padding: 6px 12px;
 `;
 
 export default function AddressManagement() {

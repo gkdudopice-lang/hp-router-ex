@@ -11,10 +11,10 @@ const Container = styled.div`
   margin: 40px auto;
   padding: 40px;
   box-sizing: border-box;
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 16px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 16px var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -23,7 +23,7 @@ const Container = styled.div`
 const PageTitle = styled.h2`
   font-size: 24px;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--text);
   margin: 0 0 10px 0;
 `;
 
@@ -36,7 +36,8 @@ const Section = styled.div`
 const SectionTitle = styled.h3`
   font-size: 14px;
   font-weight: 600;
-  color: #64748b;
+  background-color: var(--surface);
+  color: var(--text);
   margin: 0 0 4px 0;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -45,47 +46,31 @@ const SectionTitle = styled.h3`
 const StyledLink = styled(Link)`
   display: block;
   padding: 16px 20px;
-  background-color: #ffffff;
-  color: #1e293b;
+  background-color: var(--surface);
+  color: var(--text);
   text-decoration: none;
   border-radius: 12px;
   font-size: 15px;
   font-weight: 600;
 
-  /* 💡 변형을 준 보더라인: 평소엔 은은한 테두리 */
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-  transition: all 0.2s ease-in-out;
-
-  &:hover {
-    /* 💡 마우스 올렸을 때: 연한 보라 배경(#f3e8ff)과 쨍한 #c327eb 테두리 조합! */
-    background-color: #f3e8ff;
-    border-color: #c327eb;
-    color: #c327eb;
-    transform: translateY(-2px);
-  }
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 4px var(--shadow);
 `;
 const Button = styled.button`
-  padding: 8px 12px;
-  border: 1px solid #e53935;
-  border-radius: 9px; /* 작은 직사각형 느낌 (각지게 하려면 0px) */
-  background-color: #ffffff;
-  color: #e53935;
-  font-size: 16px;
-  font-weight: 500;
+  padding: 12px 16px;
+  border: 1px solid var(--danger, #e53935);
+  border-radius: 12px;
+  background-color: var(--surface);
+  color: var(--danger, #e53935);
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
   transition:
     background-color 0.15s ease,
     color 0.15s ease;
 
-  &:hover {
-    background-color: #fff5f5;
-    border-color: #c62828;
-    color: #c62828;
-  }
-
   &:active {
-    background-color: #fde8e8;
+    opacity: 0.85;
   }
 `;
 

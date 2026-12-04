@@ -24,7 +24,7 @@ const HeaderRow = styled.div`
   h2 {
     font-size: 20px;
     font-weight: 700;
-    color: #1e293b;
+    color: var(--text);
     margin: 0 auto;
   }
 `;
@@ -43,7 +43,7 @@ const FormRow = styled.div`
   label {
     font-size: 14px;
     font-weight: 600;
-    color: #1e293b;
+    color: var(--text);
   }
 
   input {
@@ -51,17 +51,24 @@ const FormRow = styled.div`
     height: 44px;
     padding: 0 12px;
     box-sizing: border-box;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--border);
     border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--text);
     font-size: 14px;
     outline: none;
 
+    &::placeholder {
+      color: var(--muted);
+    }
+
     &:focus {
-      border-color: #c327eb;
+      border-color: var(--primary);
     }
 
     &:read-only {
-      background: #f8fafc;
+      background: var(--surface);
+      color: var(--text);
     }
   }
 `;
@@ -72,38 +79,45 @@ const SearchButtonRow = styled.div`
 
   button {
     padding: 0 14px;
-    border: 1px solid #c327eb;
-    border-radius: 8px;
-    background: white;
-    color: #c327eb;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+    text-decoration: none;
   }
 
   input {
     flex: 1;
     min-width: 0;
+    border-radius: 10px;
   }
 `;
 
 const TipBox = styled.div`
-  background: #f8f9fa;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px;
   font-size: 13px;
-  color: #475569;
+  color: var(--text);
   line-height: 1.5;
 
   h4 {
     margin: 0 0 8px 0;
-    color: #1e293b;
+    color: var(--text);
     font-size: 14px;
   }
 
   ul {
     margin: 0;
     padding-left: 16px;
+  }
+
+  strong {
+    color: var(--text);
   }
 `;
 
