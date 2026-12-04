@@ -51,8 +51,8 @@ const SearchBox = styled.div`
 const SearchButton = styled.button`
   width: 50px;
   height: 40px;
-  background-color: white;
-  color: white;
+  background-color: var(--surface);
+  color: var(--text);
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -62,7 +62,7 @@ const SearchButton = styled.button`
   justify-content: center;
 
   &:hover {
-    background-color: lightgray;
+    background-color: var(--surface-2);
   }
 `;
 
@@ -78,7 +78,7 @@ const MenuNav = styled.nav`
     color: var(--text-2);
 
     &:hover {
-      color: #000;
+      color: var(--layout-hover);
     }
   }
 
@@ -87,13 +87,13 @@ const MenuNav = styled.nav`
   }
 
   .mypage-link {
-    color: blue;
+    color: var(--mypage-color);
   }
 
   .user-greeting {
     font-size: 14px;
     font-weight: bold;
-    color: #333;
+    color: var(--text);
   }
 
   /* 헤더 전용 로그아웃 버튼 스타일 (공통 버튼 컴포넌트와 분리) */
@@ -103,10 +103,11 @@ const MenuNav = styled.nav`
     cursor: pointer;
     font-size: 14px;
     font-weight: 600;
-    color: #000000;
+    color: var(--text);
     padding: 0;
 
     &:hover {
+      color: var(--layout-hover);
       text-decoration: underline;
     }
   }

@@ -28,6 +28,9 @@
 
   --shadow: rgba(40, 25, 55, 0.08);
 
+  --layout-hover: #000000;
+  --mypage-color: blue;
+
   color-scheme: light;
 }
 
@@ -55,6 +58,9 @@
   --success: #65d69a;
 
   --shadow: rgba(0, 0, 0, 0.3);
+
+  --layout-hover: #ffffff;
+  --mypage-color: #3a92ff;
 
   color-scheme: dark;
 }
