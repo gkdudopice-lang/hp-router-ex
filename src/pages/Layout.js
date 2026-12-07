@@ -8,6 +8,7 @@ import AxiosInstance from "../api/AxiosInstance"; // 토큰 자동 처리 Axios 
 import { clearAuth } from "../api/AxiosInstance"; // 토큰 삭제 및 자동 재발급 예약 해제
 import AxiosApi from "../api/AxiosApi"; // 일반 Axios 인스턴스 (토큰 자동 처리 X)
 import { useTheme } from "../context/ThemeContext";
+import searchIcon from "../img/Search.png"; // 검색 아이콘 이미지
 
 const Container = styled.div`
   min-height: 100vh;
@@ -49,20 +50,27 @@ const SearchBox = styled.div`
 `;
 
 const SearchButton = styled.button`
-  width: 50px;
-  height: 40px;
+  width: 45px;
+  height: 45px;
   background-color: var(--surface);
   color: var(--text);
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  font-size: 16px;
+
   display: flex;
   align-items: center;
   justify-content: center;
 
   &:hover {
     background-color: var(--surface-2);
+  }
+
+  img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    display: block;
   }
 `;
 
@@ -239,7 +247,9 @@ export default function Layout() {
             value={searchKeyword}
             onChange={(e) => setSearchKeyword(e.target.value)}
           />
-          <SearchButton onClick={handleSearchSubmit}>🔍</SearchButton>
+          <SearchButton onClick={handleSearchSubmit}>
+            <img src={searchIcon} alt="검색" />
+          </SearchButton>{" "}
         </SearchBox>
 
         <MenuNav>

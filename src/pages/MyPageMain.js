@@ -55,6 +55,10 @@ const StyledLink = styled(Link)`
 
   border: 1px solid var(--border);
   box-shadow: 0 2px 4px var(--shadow);
+
+  &:hover {
+    border-color: var(--primary);
+  }
 `;
 const Button = styled.button`
   padding: 12px 16px;

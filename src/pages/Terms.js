@@ -114,7 +114,7 @@ const TermContentBox = styled.div`
   overflow-y: auto;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background-color: var(--surface-2);
+  background-color: var(--bg);
   font-size: 15px;
   line-height: 1.7;
   color: var(--text-2);
@@ -135,7 +135,7 @@ const AllCheckBox = styled.label`
   gap: 12px;
   padding: 18px 20px;
   border-radius: 10px;
-  background-color: var(--surface-2);
+  background-color: var(--bg);
   border: 1px solid var(--border);
   font-size: 18px;
   font-weight: 600;

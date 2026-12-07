@@ -154,6 +154,7 @@ const Row = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  height: 40px;
   padding: 20px 24px;
   border-bottom: 1px solid var(--border);
   /* 💡 DOM으로 전달되지 않도록 $clickable 사용 */

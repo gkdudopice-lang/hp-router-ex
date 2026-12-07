@@ -19,14 +19,14 @@ const Container = styled.div`
 const PageTitle = styled.h2`
   font-size: 22px;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--text);
   margin: 0 0 10px 0;
 `;
 
 const TabWrapper = styled.div`
   display: flex;
   gap: 8px;
-  border-bottom: 2px solid #f1f5f9;
+  border-bottom: 2px solid var(--border-soft);
   padding-bottom: 12px;
 `;
 
@@ -37,22 +37,23 @@ const TabButton = styled.button`
   font-weight: 600;
   cursor: pointer;
   border: none;
-  background-color: ${({ $active }) => ($active ? "#f3e8ff" : "#f1f5f9")};
-  color: ${({ $active }) => ($active ? "#c327eb" : "#64748b")};
+  background-color: ${({ $active }) =>
+    $active ? "var(--primary-soft)" : "var(--surface-2)"};
+  color: ${({ $active }) => ($active ? "var(--primary)" : "var(--text-2)")};
   transition: all 0.2s;
 
   &:hover {
-    background-color: #f3e8ff;
-    color: #c327eb;
+    background-color: var(--primary-soft);
+    color: var(--primary);
   }
 `;
 
 const ReservationCard = styled.div`
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -63,26 +64,26 @@ const CardHeader = styled.div`
   justify-content: space-between;
   align-items: center;
   font-size: 13px;
-  color: #64748b;
+  color: var(--text-2);
 
   .rsv-num {
     font-weight: 600;
-    color: #334155;
+    color: var(--text);
   }
 
   .status-badge {
     background-color: ${({ $status }) =>
       $status === "이용 완료"
-        ? "#f1f5f9"
+        ? "var(--bg)"
         : $status === "취소/환불"
           ? "#fee2e2"
           : "#ecfdf5"};
     color: ${({ $status }) =>
       $status === "이용 완료"
-        ? "#64748b"
+        ? "var(--text-2)"
         : $status === "취소/환불"
-          ? "#dc2626"
-          : "#059669"};
+          ? "var(--danger)"
+          : "var(--success)"};
     padding: 4px 10px;
     border-radius: 6px;
     font-weight: 700;
@@ -97,12 +98,12 @@ const CardBody = styled.div`
   .thumbnail {
     width: 140px;
     height: 90px;
-    background-color: #e2e8f0;
+    background-color: var(--surface-2);
     border-radius: 10px;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #64748b;
+    color: var(--text-2);
     font-size: 12px;
     font-weight: 600;
     flex-shrink: 0;
@@ -116,30 +117,30 @@ const CardBody = styled.div`
     h3 {
       font-size: 16px;
       font-weight: 700;
-      color: #1e293b;
+      color: var(--text);
       margin: 0;
     }
 
     p {
       font-size: 13px;
-      color: #64748b;
+      color: var(--text-2);
       margin: 0;
     }
   }
 `;
 
 const DetailsBox = styled.div`
-  background-color: #f8f9fa;
+  background-color: var(--bg);
   padding: 12px 16px;
   border-radius: 10px;
   display: flex;
   flex-direction: column;
   gap: 6px;
   font-size: 13px;
-  color: #475569;
+  color: var(--text-2);
 
   strong {
-    color: #1e293b;
+    color: var(--text);
   }
 `;
 
@@ -156,9 +157,11 @@ const SubButton = styled.button`
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid ${({ $primary }) => ($primary ? "#c327eb" : "#cbd5e1")};
-  background-color: ${({ $primary }) => ($primary ? "#c327eb" : "#ffffff")};
-  color: ${({ $primary }) => ($primary ? "#ffffff" : "#334155")};
+  border: 1px solid
+    ${({ $primary }) => ($primary ? "var(--primary)" : "var(--border-strong)")};
+  background-color: ${({ $primary }) =>
+    $primary ? "var(--primary)" : "var(--surface)"};
+  color: ${({ $primary }) => ($primary ? "#ffffff" : "var(--text-2)")};
   transition: all 0.2s;
 
   &:hover {
@@ -181,7 +184,7 @@ const ModalOverlay = styled.div`
 `;
 
 const ModalContent = styled.div`
-  background: white;
+  background: var(--surface);
   padding: 30px;
   border-radius: 16px;
   display: flex;
@@ -194,14 +197,15 @@ const ModalContent = styled.div`
   h3 {
     margin: 0;
     font-size: 18px;
-    color: #1e293b;
+    color: var(--text);
   }
 
   .barcode-box {
     font-family: monospace;
     font-size: 24px;
     letter-spacing: 4px;
-    background: #f1f5f9;
+    background: var(--surface-2);
+    color: var(--text);
     padding: 20px;
     border-radius: 8px;
     width: 100%;

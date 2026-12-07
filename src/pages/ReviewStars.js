@@ -110,9 +110,9 @@ const ReviewContainer = styled.div`
   width: 100%;
   margin: 30px auto;
   padding: 30px;
-  background: white;
+  background: var(--surface);
   border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -129,13 +129,13 @@ const Title = styled.h2`
   font-size: 20px;
   font-weight: 700;
 
-  color: #1e293b;
+  color: var(--text);
 `;
 
 const Label = styled.div`
   font-size: 14px;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-2);
 `;
 
 const RatingRow = styled.div`
@@ -160,7 +160,7 @@ const StarsWrap = styled.div`
 const StarNum = styled.div`
   font-size: 15px;
   font-weight: 700;
-  color: #c327eb; // 💡 보라색 포인트 컬러 적용
+  color: var(--primary);
 `;
 
 const ReviewInput = styled.textarea`
@@ -168,15 +168,22 @@ const ReviewInput = styled.textarea`
   width: 100%;
   height: 120px;
   padding: 14px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-strong);
   border-radius: 12px;
   font-size: 14px;
   font-family: inherit;
   resize: none;
 
+  background: var(--surface);
+  color: var(--text);
+
+  &::placeholder {
+    color: var(--text-3);
+  }
+
   &:focus {
     outline: none;
-    border-color: purple; // 💡 포커스 시 보라색 테두리
+    border-color: var(--primary);
   }
 `;
 

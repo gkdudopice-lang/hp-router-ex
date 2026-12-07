@@ -49,7 +49,7 @@ const OrderInfoBox = styled.div`
   padding: 25px 30px;
   margin-bottom: 30px;
   box-sizing: border-box;
-  background-color: var(--surface-2);
+  background-color: var(--bg);
   border-radius: 12px;
 `;
 
